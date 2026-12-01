@@ -1,0 +1,149 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 16px;
+  font-family: Arial, sans-serif;
+  background-color: #f2f2f2;
+  color: #222222;
+}
+
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.panel {
+  padding: 16px;
+  margin-bottom: 16px;
+  background-color: #ffffff;
+  border-radius: 8px;
+}
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+input,
+select,
+button {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+button {
+  background-color: #e8e8e8;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #d8d8d8;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.income {
+  color: #218838;
+}
+
+.expense {
+  color: #c82333;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 10px;
+  border-bottom: 1px solid #dddddd;
+  text-align: left;
+}
+
+td:last-child {
+  white-space: nowrap;
+}
+
+td button {
+  margin: 2px;
+}
+
+#message {
+  min-height: 24px;
+  color: #c82333;
+}
+
+body.dark {
+  background-color: #222222;
+  color: #ffffff;
+}
+
+.dark .panel {
+  background-color: #333333;
+}
+
+.dark input,
+.dark select,
+.dark button {
+  background-color: #444444;
+  color: #ffffff;
+  border-color: #666666;
+}
+
+.dark .income {
+  color: #75d78b;
+}
+
+.dark .expense {
+  color: #ff8993;
+}
+
+@media (max-width: 600px) {
+  input,
+  select,
+  label,
+  .actions {
+    width: 100%;
+  }
+}
