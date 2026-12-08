@@ -1,0 +1,61 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  color: #222;
+  background: #f4f4f4;
+}
+
+.app {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+h1 {
+  margin-top: 0;
+  text-align: center;
+}
+
+#search {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 20px;
+  font: inherit;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+}
+
+.posts {
+  display: grid;
+  gap: 16px;
+}
+
+.post {
+  padding: 20px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px #0001;
+}
+
+.post h2 {
+  margin-top: 0;
+  font-size: 20px;
+  text-transform: capitalize;
+}
+
+.post p {
+  line-height: 1.5;
+}
+
+.post small {
+  color: #666;
+}
+
+#status,
+#empty {
+  text-align: center;
+}
