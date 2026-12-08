@@ -185,6 +185,7 @@ document.getElementById("theme-button").addEventListener("click", function () {
 
 async function init() {
   resetForm();
+  document.getElementById("storage-note").hidden = !api.isLocalDemo;
 
   try {
     await loadCategories();

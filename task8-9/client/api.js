@@ -1,4 +1,7 @@
+import * as localApi from "./local-api.js";
+
 const apiUrl = "/api";
+export const isLocalDemo = location.hostname === "github.io" || location.hostname.endsWith(".github.io");
 
 async function request(path, method = "GET", body) {
   const options = { method: method, headers: {} };
@@ -32,14 +35,18 @@ async function request(path, method = "GET", body) {
 }
 
 export function getCategories() {
-  return request("/categories");
+  return isLocalDemo ? localApi.getCategories() : request("/categories");
 }
 
 export function createCategory(category) {
-  return request("/categories", "POST", category);
+  return isLocalDemo ? localApi.createCategory(category) : request("/categories", "POST", category);
 }
 
 export function getTransactions(filters) {
+  if (isLocalDemo) {
+    return localApi.getTransactions(filters);
+  }
+
   const params = new URLSearchParams();
 
   Object.entries(filters).forEach(function ([key, value]) {
@@ -53,13 +60,13 @@ export function getTransactions(filters) {
 }
 
 export function createTransaction(transaction) {
-  return request("/transactions", "POST", transaction);
+  return isLocalDemo ? localApi.createTransaction(transaction) : request("/transactions", "POST", transaction);
 }
 
 export function updateTransaction(id, transaction) {
-  return request("/transactions/" + id, "PUT", transaction);
+  return isLocalDemo ? localApi.updateTransaction(id, transaction) : request("/transactions/" + id, "PUT", transaction);
 }
 
 export function deleteTransaction(id) {
-  return request("/transactions/" + id, "DELETE");
+  return isLocalDemo ? localApi.deleteTransaction(id) : request("/transactions/" + id, "DELETE");
 }
